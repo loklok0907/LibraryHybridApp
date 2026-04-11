@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Membership & Book Management</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="globalNotice" class="global-notice hidden" role="status" aria-live="polite"></div>
+  <header>
+    <div class="utility-bar">
+      <div class="header-shell utility-bar-inner">
+        <div class="utility-left">
+          <a id="linkHelp" href="#" class="utility-link">Help</a>
+          <a id="linkAbout" href="#" class="utility-link">About</a>
+          <a id="linkContact" href="#" class="utility-link">Contact</a>
+        </div>
+        <div class="utility-right">
+          <label id="languageLabel" for="languageSelect">Language</label>
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="zh-TW">繁體中文</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand-row-inner">
+        <div class="brand-block">
+          <h1 id="brandTitle">Library Membership & Book Management</h1>
+          <p id="brandSubtitle" class="brand-subtitle">Public catalog, member access, and circulation services</p>
+        </div>
+        <div class="brand-banner-visual">
+          <div class="brand-banner-icons" aria-hidden="true">
+            <span class="brand-banner-book"></span>
+            <span class="brand-banner-book"></span>
+            <span class="brand-banner-book"></span>
+          </div>
+          <p id="brandBannerTagline" class="brand-banner-tagline">Discover · Borrow · Connect</p>
+        </div>
+        <div class="header-actions session-panel">
+          <span id="sessionStatus">Not logged in</span>
+          <button type="button" id="headerProfileBtn" class="btn ghost hidden">Profile</button>
+          <button id="headerAuthBtn" class="btn">Login/Register</button>
+          <button id="logoutBtn" class="btn ghost" disabled>Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="header-shell main-nav-inner">
+        <button id="goHomeBtn" class="btn nav-btn">Catalog</button>
+        <button id="goDashboardBtn" class="btn nav-btn">Dashboard</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section id="view-home" class="view home-page">
+      <section class="home-search-strip shell panel">
+        <div class="search-strip-copy">
+          <h2 id="homeSearchKicker" class="section-kicker">Library Search</h2>
+        </div>
+        <form id="homeSearchForm" class="home-search">
+          <input id="homeSearchInput" placeholder="Search title or author..." />
+          <button id="homeSearchBtn" class="btn primary" type="submit">Search</button>
+        </form>
+      </section>
+
+      <section class="home-main-grid shell">
+        <aside class="catalog-sidebar panel">
+          <div class="home-section-head">
+            <div>
+              <p id="collectionsKicker" class="section-kicker">Collections</p>
+              <h3 id="browseCategoriesTitle">Browse Categories</h3>
+            </div>
+            <button id="resetCategoryBtn" class="btn">Show All</button>
+          </div>
+          <div id="homeCategoryList" class="sidebar-categories"></div>
+        </aside>
+
+        <section class="catalog-main">
+          <article id="homeFeaturedBanner" class="featured-banner panel"></article>
+
+          <section class="panel book-panel">
+            <div class="home-section-head">
+              <div>
+                <p id="featuredShelfKicker" class="section-kicker">Featured Shelf</p>
+                <h3 id="featuredShelfTitle">Popular and New Arrivals</h3>
+              </div>
+            </div>
+            <div id="homeBookGrid" class="book-grid"></div>
+          </section>
+        </section>
+
+        <aside class="catalog-sideinfo">
+          <section class="panel side-panel">
+            <p id="catalogSummaryKicker" class="section-kicker">Catalog Summary</p>
+            <div class="side-stat-list">
+              <div class="side-stat">
+                <span id="catalogItemsLabel">Catalog Items</span>
+                <strong id="catalogTotalStat">0</strong>
+              </div>
+              <div class="side-stat">
+                <span id="categoriesLabel">Categories</span>
+                <strong id="catalogCategoryStat">0</strong>
+              </div>
+              <div class="side-stat">
+                <span id="guestAccessLabel">Guest Access</span>
+                <strong id="guestAccessValue">Enabled</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel side-panel">
+            <p id="libraryServicesKicker" class="section-kicker">Library Services</p>
+            <ul class="service-list">
+              <li id="serviceItem1">Browse the public catalog without login</li>
+              <li id="serviceItem2">Open any book cover to view details</li>
+              <li id="serviceItem3">Use Member Access for account login and registration</li>
+              <li id="serviceItem4">Use Dashboard for circulation and administration</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+    </section>
+
+    <section id="view-book-detail" class="card view hidden">
+      <div class="card-header detail-header">
+        <div>
+          <p id="catalogItemKicker" class="section-kicker">Catalog Item</p>
+          <h2 id="bookDetailsTitle">Book Details</h2>
+        </div>
+        <button id="closeBookDetailBtn" class="btn">Back to Home</button>
+      </div>
+      <div id="bookDetailContent"></div>
+    </section>
+
+    <section id="view-auth" class="view auth-page hidden">
+      <div class="auth-shell card">
+        <div class="auth-aside">
+          <p id="memberServicesKicker" class="section-kicker">Member Services</p>
+          <h2 id="memberServicesTitle">Sign in to manage your library account</h2>
+          <p id="memberServicesDesc">Access borrowing history, returns, and membership-related actions from a single place.</p>
+          <ul class="auth-points">
+            <li id="memberPoint1">Login for existing members</li>
+            <li id="memberPoint2">Register for a new account</li>
+            <li id="memberPoint3">Use dashboard tools after authentication</li>
+          </ul>
+        </div>
+
+        <div class="auth-main">
+          <div class="card-header">
+            <h2 id="authTitle">Authentication</h2>
+            <div class="nav-tabs">
+              <button id="authLoginTabBtn" class="btn">Login</button>
+              <button id="authRegisterTabBtn" class="btn">Register</button>
+            </div>
+          </div>
+
+          <form id="loginForm" class="form auth-panel">
+            <h3 id="loginFormTitle">Login</h3>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required />
+            <input name="password" type="password" placeholder="Password" required>
+            <button id="loginSubmitBtn" class="btn primary" type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="form auth-panel hidden">
+            <h3 id="registerFormTitle">Create Account</h3>
+            <input id="registerLastName" name="last_name" type="text" autocomplete="family-name" required />
+            <input id="registerFirstName" name="first_name" type="text" autocomplete="given-name" required />
+            <input id="registerUsername" name="username" type="text" autocomplete="username" maxlength="50" required />
+            <input
+              id="registerPhone"
+              name="phone"
+              type="text"
+              inputmode="numeric"
+              maxlength="8"
+              autocomplete="tel"
+              required
+            />
+            <label id="lblRegisterIdCard" for="registerIdCardMain" class="register-id-label">National ID</label>
+            <p id="registerIdCardFormatHint" class="hint profile-id-format-hint"></p>
+            <div class="profile-id-split" role="group" aria-labelledby="lblRegisterIdCard">
+              <input
+                id="registerIdCardMain"
+                type="text"
+                class="profile-id-main"
+                maxlength="7"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <div class="profile-id-paren-group">
+                <span class="profile-id-paren-char" aria-hidden="true">(</span>
+                <input
+                  id="registerIdCardParen"
+                  type="text"
+                  class="profile-id-paren"
+                  maxlength="1"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+                <span class="profile-id-paren-char" aria-hidden="true">)</span>
+              </div>
+            </div>
+            <input id="registerEmail" name="email" type="email" autocomplete="email" required />
+            <input name="password" type="password" placeholder="Password" required>
+            <button id="registerSubmitBtn" class="btn primary" type="submit">Register</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view hidden">
+      <div class="shell card profile-page-card">
+        <div class="card-header profile-page-header">
+          <div>
+            <p id="profilePageKicker" class="section-kicker">Account</p>
+            <h2 id="profilePageTitle">My profile</h2>
+          </div>
+          <button type="button" id="closeProfileBtn" class="btn">Back</button>
+        </div>
+        <form id="profileForm" class="form profile-form">
+          <label id="lblProfileLastName" for="profileLastName">Last name</label>
+          <input id="profileLastName" name="last_name" type="text" autocomplete="family-name" required />
+
+          <label id="lblProfileFirstName" for="profileFirstName">First name</label>
+          <input id="profileFirstName" name="first_name" type="text" autocomplete="given-name" required />
+
+          <label id="lblProfileUsername" for="profileUsername">Username</label>
+          <input id="profileUsername" name="username" autocomplete="username" required />
+
+          <label id="lblProfileEmail" for="profileEmail">Email</label>
+          <input id="profileEmail" name="email" type="email" autocomplete="email" required />
+
+          <label id="lblProfilePhone" for="profilePhone">Phone</label>
+          <input
+            id="profilePhone"
+            name="phone"
+            type="text"
+            inputmode="numeric"
+            maxlength="8"
+            autocomplete="tel"
+            required
+          />
+
+          <label id="lblProfileAddress" for="profileAddress" class="profile-address-label">Residential address</label>
+          <input
+            id="profileAddress"
+            name="residential_address"
+            type="text"
+            class="profile-address-input"
+            maxlength="500"
+            autocomplete="street-address"
+            required
+          />
+
+          <label id="lblProfileIdCard">National ID</label>
+          <p id="profileIdCardReadOnlyHint" class="hint profile-id-format-hint"></p>
+          <p id="profileIdCardMaskedLine" class="hint profile-id-masked-line hidden" aria-live="polite"></p>
+
+          <button type="submit" id="profileSaveBtn" class="btn primary">Save changes</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-dashboard" class="view hidden">
+      <section class="dashboard-shell shell">
+        <section class="dashboard-layout">
+          <aside class="dashboard-sidebar card">
+            <p id="dashControlCenterKicker" class="section-kicker">Control Center</p>
+            <h3 id="dashMenuTitle">Dashboard Menu</h3>
+            <button id="dashTabSummaryBtn" class="btn dash-tab-btn">Summary</button>
+            <button id="dashTabBorrowBtn" class="btn dash-tab-btn">Borrow / Return</button>
+            <button id="dashTabUsersBtn" class="btn dash-tab-btn">Users</button>
+            <button id="dashTabResourcesBtn" class="btn dash-tab-btn">Resources</button>
+            <p id="dashboardAccessHint" class="hint"></p>
+          </aside>
+
+          <section class="dashboard-content">
+            <section id="dashPanelSummary" class="card dash-panel">
+              <div class="card-header">
+                <div>
+                  <p id="dashOverviewKicker" class="section-kicker">Overview</p>
+                  <h2 id="dashSummaryHeading">Dashboard Summary</h2>
+                </div>
+              </div>
+              <section class="dashboard-summary">
+                <article class="summary-card">
+                  <span id="dashStatCatalogLabel" class="summary-label">Catalog Items</span>
+                  <strong id="dashboardCatalogCount">0</strong>
+                </article>
+                <article class="summary-card">
+                  <span id="dashStatCategoriesLabel" class="summary-label">Categories</span>
+                  <strong id="dashboardCategoryCount">0</strong>
+                </article>
+                <article class="summary-card">
+                  <span id="dashStatSessionLabel" class="summary-label">Current Session</span>
+                  <strong id="dashboardSessionLabel">Guest</strong>
+                </article>
+              </section>
+            </section>
+
+            <section id="dashPanelBorrow" class="card dash-panel hidden">
+              <div class="card-header">
+                <div>
+                  <p id="dashCirculationKicker" class="section-kicker">Circulation</p>
+                  <h2 id="dashBorrowHeading">Borrow / Return</h2>
+                </div>
+              </div>
+              <p id="borrowLoginHint" class="hint hidden">Please login first to borrow, return, and view your borrow records.</p>
+              <div id="borrowActions" class="split">
+                <form id="borrowForm" class="form">
+                  <h3 id="borrowFormHeading">Borrow Item</h3>
+                  <input name="resource_id" type="number" placeholder="Resource ID" required>
+                  <input name="days_to_due" type="number" placeholder="Due in days (default 14)">
+                  <button id="borrowBookSubmitBtn" class="btn primary" type="submit">Borrow Book</button>
+                </form>
+
+                <form id="returnForm" class="form">
+                  <h3 id="returnFormHeading">Return Item</h3>
+                  <input name="borrow_id" type="number" placeholder="Borrow ID" required>
+                  <button id="returnBookSubmitBtn" class="btn primary" type="submit">Return Book</button>
+                </form>
+              </div>
+
+              <div class="card-header">
+                <h3 id="borrowRecordsHeading">My Borrow Records</h3>
+              </div>
+              <div id="borrowOutput" class="output borrow-output" role="region" aria-live="polite"></div>
+            </section>
+
+            <section id="dashPanelUsers" class="card dash-panel hidden">
+              <div class="card-header dashboard-users-header">
+                <div>
+                  <p id="dashAdminKicker" class="section-kicker">Administration</p>
+                  <h2 id="dashUsersHeading">Users</h2>
+                </div>
+                <button
+                  type="button"
+                  id="toggleCreateUserByAdminBtn"
+                  class="btn primary"
+                  aria-expanded="false"
+                  aria-controls="createUserByAdminPanel"
+                >
+                  New account
+                </button>
+              </div>
+              <p id="usersAdminHint" class="hint">Requires role 2 (admin).</p>
+
+              <div id="createUserByAdminPanel" class="create-user-by-admin-panel hidden" role="region" aria-labelledby="createUserByAdminHeading">
+                <h3 id="createUserByAdminHeading">Create library account</h3>
+                <form id="createUserByAdminForm" class="form create-user-by-admin-form">
+                  <label id="lblAdminCreateLastName" for="adminCreateLastName">Last name</label>
+                  <input id="adminCreateLastName" name="last_name" type="text" autocomplete="off" required />
+                  <label id="lblAdminCreateFirstName" for="adminCreateFirstName">First name</label>
+                  <input id="adminCreateFirstName" name="first_name" type="text" autocomplete="off" required />
+                  <label id="lblAdminCreateUsername" for="adminCreateUsername">Username</label>
+                  <input id="adminCreateUsername" name="username" type="text" maxlength="50" autocomplete="off" required />
+                  <label id="lblAdminCreatePhone" for="adminCreatePhone">Phone</label>
+                  <input
+                    id="adminCreatePhone"
+                    name="phone"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="8"
+                    autocomplete="off"
+                    required
+                  />
+                  <label id="lblAdminCreateIdCard" for="adminCreateIdCardMain">National ID</label>
+                  <p id="adminCreateIdCardFormatHint" class="hint profile-id-format-hint"></p>
+                  <div class="profile-id-split" role="group" aria-labelledby="lblAdminCreateIdCard">
+                    <input
+                      id="adminCreateIdCardMain"
+                      type="text"
+                      class="profile-id-main"
+                      maxlength="7"
+                      autocomplete="off"
+                      spellcheck="false"
+                      required
+                    />
+                    <div class="profile-id-paren-group">
+                      <span class="profile-id-paren-char" aria-hidden="true">(</span>
+                      <input
+                        id="adminCreateIdCardParen"
+                        type="text"
+                        class="profile-id-paren"
+                        maxlength="1"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                      />
+                      <span class="profile-id-paren-char" aria-hidden="true">)</span>
+                    </div>
+                  </div>
+                  <label id="lblAdminCreateEmail" for="adminCreateEmail">Email</label>
+                  <input id="adminCreateEmail" name="email" type="email" autocomplete="off" required />
+                  <label id="lblAdminCreatePassword" for="adminCreatePassword">Password</label>
+                  <input id="adminCreatePassword" name="password" type="password" autocomplete="new-password" required />
+                  <label id="lblAdminCreateRole" for="adminCreateRole">Role</label>
+                  <select id="adminCreateRole" name="role" required>
+                    <option value="2">2 — Admin</option>
+                    <option value="1">1 — Staff</option>
+                    <option value="0">0 — Member</option>
+                  </select>
+                  <button type="submit" id="createUserByAdminSubmitBtn" class="btn primary">Create account</button>
+                </form>
+              </div>
+
+              <div class="split dashboard-users-split">
+                <div class="dashboard-users-left">
+                  <div id="usersList" class="table-wrap dashboard-users-table"></div>
+                  <div id="adminUsersPagination" class="admin-users-pagination hidden" aria-label="Pagination">
+                    <button type="button" id="adminUsersPrevBtn" class="btn ghost"></button>
+                    <span id="adminUsersPageInfo" class="admin-users-page-info"></span>
+                    <button type="button" id="adminUsersNextBtn" class="btn ghost"></button>
+                  </div>
+                </div>
+                <div class="form dashboard-users-status-form" id="adminUsersKeywordPanel">
+                  <h3 id="updateUserStatusHeading">Filter users</h3>
+                  <p id="updateUserStatusHint" class="hint"></p>
+                  <label id="lblAdminIdentifier" for="adminIdentifier">Keyword</label>
+                  <input id="adminIdentifier" type="text" autocomplete="off" />
+                </div>
+              </div>
+            </section>
+
+            <section id="dashPanelResources" class="card dash-panel hidden">
+              <div class="card-header">
+                <div>
+                  <p id="dashCatalogMgmtKicker" class="section-kicker">Catalog Management</p>
+                  <h2 id="dashResourcesHeading">Books / Resources</h2>
+                </div>
+                <button id="refreshResourcesBtn" class="btn">Refresh</button>
+              </div>
+
+              <form id="resourceSearchForm" class="inline-form">
+                <input id="resourceSearchTitle" name="title" placeholder="Search title" />
+                <input id="resourceSearchAuthor" name="author" placeholder="Search author" />
+                <select id="resourceSearchTypeSelect" name="type" aria-label="Filter by type">
+                  <option value="">All Types</option>
+                  <option value="1">1 — Book</option>
+                  <option value="2">2 — eBook</option>
+                  <option value="3">3 — Magazine</option>
+                </select>
+                <button id="resourceSearchSubmitBtn" type="submit" class="btn primary">Search</button>
+              </form>
+
+              <div id="resourceList" class="table-wrap"></div>
+              <div id="adminResourcesPagination" class="admin-users-pagination admin-resources-pagination hidden" aria-label="Catalog pagination">
+                <button type="button" id="adminResourcesPrevBtn" class="btn ghost"></button>
+                <span id="adminResourcesPageInfo" class="admin-users-page-info"></span>
+                <div class="admin-resources-page-jump">
+                  <label id="lblAdminResourcesPageJump" for="adminResourcesPageJump" class="admin-resources-page-jump-label"></label>
+                  <input type="number" id="adminResourcesPageJump" class="admin-resources-page-jump-input" min="1" step="1" />
+                  <button type="button" id="adminResourcesGoPageBtn" class="btn ghost btn-sm"></button>
+                </div>
+                <button type="button" id="adminResourcesNextBtn" class="btn ghost"></button>
+              </div>
+
+              <div id="addResourceBlock">
+                <h3 id="addResourceHeading">Add Resource (Librarian/Admin)</h3>
+                <p id="addResourceIntroHint" class="hint add-resource-intro"></p>
+                <form id="addResourceForm" class="grid-form add-resource-form">
+                  <div class="add-resource-field">
+                    <label id="lblAddResTitle" for="addResTitle">Title</label>
+                    <input id="addResTitle" name="title" type="text" required autocomplete="off" />
+                  </div>
+                  <div class="add-resource-field">
+                    <label id="lblAddResAuthor" for="addResAuthor">Author</label>
+                    <input id="addResAuthor" name="author" type="text" required autocomplete="off" />
+                  </div>
+                  <div class="add-resource-field add-resource-span-2">
+                    <label id="lblAddResType" for="addResourceTypeSelect">Type</label>
+                    <select id="addResourceTypeSelect" name="type" required>
+                      <option value="">—</option>
+                      <option value="1">1 — Book</option>
+                      <option value="2">2 — eBook</option>
+                      <option value="3">3 — Magazine</option>
+                    </select>
+                    <p id="addResourceTypeFieldHint" class="hint field-hint"></p>
+                  </div>
+                  <div class="add-resource-field">
+                    <label id="lblAddResFileFormat" for="addResFileFormat">File format</label>
+                    <input id="addResFileFormat" name="file_format" type="text" autocomplete="off" />
+                    <p id="addResourceFileFormatHint" class="hint field-hint"></p>
+                  </div>
+                  <div class="add-resource-field">
+                    <label id="lblAddResCoverUrl" for="addResCoverUrl">Cover URL</label>
+                    <input id="addResCoverUrl" name="cover_url" type="text" inputmode="url" autocomplete="off" />
+                    <p id="addResourceCoverUrlHint" class="hint field-hint"></p>
+                  </div>
+                  <div class="add-resource-field add-resource-span-2">
+                    <label id="lblAddResFileUrl" for="addResFileUrl">File URL</label>
+                    <input id="addResFileUrl" name="file_url" type="text" inputmode="url" autocomplete="off" />
+                    <p id="addResourceFileUrlHint" class="hint field-hint"></p>
+                  </div>
+                  <div class="add-resource-field">
+                    <label id="lblAddResTotalCopies" for="addResTotalCopies">Total copies</label>
+                    <input
+                      id="addResTotalCopies"
+                      name="total_copies"
+                      type="number"
+                      min="1"
+                      step="1"
+                      value="1"
+                      required
+                    />
+                    <p id="addResourceTotalCopiesHint" class="hint field-hint"></p>
+                  </div>
+                  <div class="add-resource-field add-resource-span-all">
+                    <label id="lblAddResDescription" for="addResDescription">Description</label>
+                    <textarea id="addResDescription" name="description" rows="4" autocomplete="off"></textarea>
+                    <p id="addResourceDescriptionHint" class="hint field-hint"></p>
+                  </div>
+                  <button id="addResourceSubmitBtn" class="btn primary add-resource-span-all" type="submit">
+                    Add Resource
+                  </button>
+                </form>
+              </div>
+              <p id="resourceRoleHint" class="hint hidden">Only librarian/admin can add resources.</p>
+              <pre id="adminOutput" class="output"></pre>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div id="bookReadModal" class="book-read-modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookReadModalTitle">
+    <div class="book-read-modal-backdrop" id="bookReadModalBackdrop"></div>
+    <div class="book-read-modal-panel card">
+      <div class="book-read-modal-toolbar">
+        <h3 id="bookReadModalTitle">Reading</h3>
+        <button type="button" class="btn ghost book-read-close" id="bookReadModalClose">&times;</button>
+      </div>
+      <div class="book-read-modal-split">
+        <aside id="bookReadToc" class="book-read-toc" aria-label="Table of contents"></aside>
+        <div class="book-read-main">
+          <div id="bookReadPreviewBar" class="book-read-preview-bar hidden" role="status">
+            <p id="bookReadPreviewText" class="book-read-preview-text"></p>
+            <button type="button" class="btn primary book-read-preview-login" id="bookReadPreviewLoginBtn"></button>
+          </div>
+          <pre id="bookReadPre" class="book-read-pre" tabindex="0"></pre>
+          <iframe id="bookReadPdf" class="book-read-pdf hidden" title="PDF viewer"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
