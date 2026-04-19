@@ -144,6 +144,12 @@ header {
   text-underline-offset: 3px;
 }
 
+.utility-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 #languageLabel {
   white-space: nowrap;
   flex-shrink: 0;
@@ -511,6 +517,90 @@ html[lang|="zh"] .brand-banner-tagline {
 
 .add-resource-form .add-resource-span-all {
   grid-column: 1 / -1;
+}
+
+/* Admin create user: row = phone + role + national ID (password on next row) */
+.add-resource-form.admin-create-user-form .admin-create-mid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11.25rem) minmax(0, 13rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px 20px;
+  width: 100%;
+}
+
+.add-resource-form.admin-create-user-form .admin-create-phone-field,
+.add-resource-form.admin-create-user-form .admin-create-role-field,
+.add-resource-form.admin-create-user-form .admin-create-id-block {
+  min-width: 0;
+}
+
+.add-resource-form.admin-create-user-form .admin-create-phone-field input {
+  width: 100%;
+  max-width: 11rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.add-resource-form.admin-create-user-form .admin-create-role-select {
+  width: 100%;
+  max-width: 13rem;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #d4e3c7);
+  background: #fff;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.add-resource-form.admin-create-user-form .admin-create-id-block .profile-id-main {
+  max-width: 12rem;
+}
+
+.create-user-by-admin-panel .admin-create-user-intro {
+  margin: 0 0 12px;
+  max-width: 48rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.add-resource-form.admin-create-user-form .admin-create-password-field {
+  max-width: min(100%, 22rem);
+}
+
+.add-resource-form.admin-create-user-form .admin-create-id-block > span:first-of-type {
+  display: block;
+  margin-bottom: 2px;
+  line-height: 1.25;
+}
+
+.add-resource-form.admin-create-user-form .admin-create-id-block .admin-create-id-hint {
+  margin: 2px 0 6px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 960px) {
+  .add-resource-form.admin-create-user-form .admin-create-mid-row {
+    grid-template-columns: minmax(0, 11.25rem) minmax(0, 13rem);
+  }
+
+  .add-resource-form.admin-create-user-form .admin-create-id-block {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .add-resource-form.admin-create-user-form .admin-create-mid-row {
+    grid-template-columns: 1fr;
+  }
+
+  .add-resource-form.admin-create-user-form .admin-create-phone-field input {
+    max-width: 100%;
+  }
+
+  .add-resource-form.admin-create-user-form .admin-create-role-select {
+    max-width: 100%;
+  }
 }
 
 .add-resource-form .add-resource-span-2 {
@@ -1343,6 +1433,17 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   transition: 0.18s ease;
 }
 
+/* React Router `<Link>` = anchor: reset default link look inside cards */
+a.book-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.book-card:visited {
+  color: inherit;
+}
+
 .book-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 28px rgba(92, 134, 45, 0.16);
@@ -1364,6 +1465,37 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   margin: 0 0 8px;
   font-size: 18px;
   line-height: 1.35;
+}
+
+/* Card titles (often `<h4>` inside `<Link>`): match body font, not browser link styling */
+.book-card .book-meta h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.book-card:hover .book-meta h4 {
+  color: var(--green-strong);
+}
+
+.book-card .book-meta p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.book-card .book-copies {
+  display: block;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4d6a42;
 }
 
 .book-author,
@@ -1606,6 +1738,32 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   display: block;
   margin-top: 6px;
   font-size: 24px;
+  color: #2f5d12;
+}
+
+/* React home: catalog summary pills (label + number spacing) */
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #d8e5cc;
+  background: #f8fbf4;
+  font-size: 14px;
+}
+.stat-label {
+  color: var(--muted);
+}
+.stat-pill strong {
+  font-size: 1.25rem;
+  font-weight: 700;
   color: #2f5d12;
 }
 
@@ -2023,6 +2181,16 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   white-space: nowrap;
 }
 
+.borrow-records-table td a {
+  color: var(--green-strong);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.borrow-records-table td a:hover {
+  text-decoration: underline;
+}
+
 .borrow-status-with-action {
   display: inline-flex;
   align-items: center;
@@ -2108,11 +2276,147 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   border-color: #f5b5b5;
 }
 
-/* Admin users: table + status form side by side without overlap or stretched controls */
+/* Admin users: title row (Users + New account) + filter bar; table full width below */
 .dashboard-users-header {
+  display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
+  gap: 16px 20px;
+}
+
+.dashboard-users-header-lead {
+  flex: 1.1 1 280px;
+  min-width: min(100%, 280px);
+}
+
+.dashboard-users-header-lead .section-kicker {
+  font-size: 0.875rem;
+  letter-spacing: 0.11em;
+  margin-bottom: 10px;
+}
+
+.dashboard-users-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.dashboard-users-title-row h2 {
+  margin: 0;
+  line-height: 1.15;
+  font-size: clamp(1.65rem, 2.7vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-users-header-lead .dashboard-users-role-hint {
+  margin: 10px 0 0;
+  max-width: 48ch;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.dashboard-users-title-row .dashboard-users-new-account {
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  min-height: 46px;
+  border-radius: 14px;
+}
+
+.dashboard-users-filter-bar {
+  flex: 2 1 280px;
+  min-width: min(100%, 260px);
+  margin: 0;
+  padding: 12px 14px;
+  background: #f8fbf3;
+  border: 1px solid var(--line, #d4e3c7);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.dashboard-users-filter-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text, #172117);
+}
+
+.dashboard-users-filter-hint {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.dashboard-users-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.dashboard-users-filter-controls label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--muted, #607060);
+  white-space: nowrap;
+}
+
+.dashboard-users-filter-controls input[type='search'] {
+  flex: 1 1 12rem;
+  min-width: min(100%, 12rem);
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #d4e3c7);
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.dashboard-users-new-account {
+  flex-shrink: 0;
+}
+
+.dashboard-users-table-panel {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  margin-top: 16px;
+  min-width: 0;
+}
+
+/* Classic dashboard (vanilla) — users table + filter sidebar */
+.dashboard-users-split {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  align-items: start;
+}
+
+.dashboard-users-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashboard-users-status-form {
+  margin: 0;
+  padding: 16px 18px;
+  background: #f8fbf3;
+  border: 1px solid var(--line, #d4e3c7);
+  border-radius: 14px;
+  box-sizing: border-box;
+  align-content: start;
+}
+
+.dashboard-users-status-form > * {
+  align-self: start;
+  width: 100%;
+}
+
+.dashboard-users-status-form .btn.primary {
+  width: 100%;
+  padding-block: 12px;
 }
 
 .dashboard-users-header .btn.primary {
@@ -2138,18 +2442,6 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   width: 100%;
 }
 
-.dashboard-users-split {
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
-  align-items: start;
-}
-
-.dashboard-users-left {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
 .admin-users-pagination {
   display: flex;
   flex-wrap: wrap;
@@ -2161,6 +2453,39 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
 
 .admin-resources-pagination {
   margin-top: 10px;
+}
+
+.admin-resources-table {
+  min-width: 720px;
+}
+
+.admin-resource-stock-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  min-width: 7.5rem;
+}
+
+.admin-resource-stock-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-resource-stock-top input[type='number'] {
+  width: 3.75rem;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #d4e3c7);
+  font-size: 0.92rem;
+}
+
+.admin-resource-stock-actions .btn {
+  font-size: 0.85rem;
+  padding: 6px 10px;
 }
 
 .admin-resources-page-jump {
@@ -2212,26 +2537,6 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
   background: #fff;
 }
 
-.dashboard-users-status-form {
-  margin: 0;
-  padding: 16px 18px;
-  background: #f8fbf3;
-  border: 1px solid var(--line, #d4e3c7);
-  border-radius: 14px;
-  box-sizing: border-box;
-  align-content: start;
-}
-
-.dashboard-users-status-form>* {
-  align-self: start;
-  width: 100%;
-}
-
-.dashboard-users-status-form .btn.primary {
-  width: 100%;
-  padding-block: 12px;
-}
-
 /* Help / About / Contact — opened via #hash (:target) */
 .content-section.static-overlay {
   display: none;
@@ -2248,6 +2553,12 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
 }
 
 .content-section.static-overlay:target {
+  display: grid;
+  place-items: center;
+}
+
+/* React Router (/help, /about, /contact): same full-screen card as hash overlays */
+.content-section.static-overlay.static-overlay--page {
   display: grid;
   place-items: center;
 }
@@ -2363,6 +2674,20 @@ html[lang|="zh"] .catalog-sidebar .home-section-head .btn {
 }
 
 @media (max-width: 900px) {
+  .dashboard-users-header {
+    align-items: stretch;
+  }
+
+  .dashboard-users-title-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-users-new-account {
+    justify-content: center;
+    text-align: center;
+  }
+
   .dashboard-users-split {
     grid-template-columns: 1fr;
   }

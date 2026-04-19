@@ -1,0 +1,20 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f3f6ef 0%, #eef4e6 100%);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}

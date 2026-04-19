@@ -1,0 +1,67 @@
+.lib-react-shell {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  color: #172117;
+}
+
+.lib-react-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.lib-react-sub {
+  margin: 0;
+  color: #4a5c44;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.lib-react-card {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.25rem 1.35rem;
+  border: 1px solid #d8e2cf;
+  border-radius: 14px;
+  background: #fbfcf8;
+  box-shadow: 0 8px 24px rgba(74, 117, 35, 0.06);
+}
+
+.lib-react-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.lib-react-pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e4eadc;
+  font-size: 0.85rem;
+  overflow: auto;
+}
+
+.lib-react-err {
+  margin: 0;
+  color: #9b1c1c;
+}
+
+.lib-react-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: #315f12;
+}
+
+code {
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  background: #eef4e6;
+  border-radius: 6px;
+}

@@ -495,8 +495,7 @@ const i18n = {
     profileIdCardMainPlaceholder: "e.g. A684321",
     profileIdCardParenPlaceholder: "e.g. 4",
     profileIdCardParenAria: "One letter or digit inside parentheses",
-    profileIdCardFormatHint:
-      "Left: exactly 7 characters — 1 English letter + 6 digits. Right: 1 letter or digit inside the parentheses. Example: A684321 and 4.",
+    profileIdCardFormatHint: "",
     profileIdCardReadOnlyHint: "Registered when you signed up. It cannot be changed here.",
     profileIdCardNotOnFile: "Not on file — please contact staff.",
     profileIdCardMissingOnAccount:
@@ -844,8 +843,7 @@ const i18n = {
     profileIdCardMainPlaceholder: "例：A684321",
     profileIdCardParenPlaceholder: "例：4",
     profileIdCardParenAria: "括號內 1 個英數字",
-    profileIdCardFormatHint:
-      "左欄固定 7 碼：1 個英文字母 + 6 個數字；括號內固定 1 個英數字（括號已顯示）。例：左 A684321、右 4。",
+    profileIdCardFormatHint: "",
     profileIdCardReadOnlyHint: "於註冊時登記，此處無法修改。",
     profileIdCardNotOnFile: "尚無紀錄，請洽館方。",
     profileIdCardMissingOnAccount: "此帳號未登記身分證，請洽館方處理。",

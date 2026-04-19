@@ -2,20 +2,33 @@ const pool = require('../config/database');
 
 class Resource {
   static async create(resourceData) {
-    const { title, author, cover_url, description, type, file_url, file_format, total_copies = 1 } = resourceData;
+    const {
+      title,
+      author,
+      cover_url,
+      description,
+      type,
+      file_url,
+      file_format,
+      total_copies = 1,
+      isbn
+    } = resourceData;
+
+    const isbnVal =
+      isbn != null && String(isbn).trim() !== '' ? String(isbn).trim().slice(0, 20) : null;
 
     const result = await pool.query(
-      `INSERT INTO resources (title, author, cover_url, description, type, file_url, file_format, total_copies, status) 
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 1) 
+      `INSERT INTO resources (title, author, cover_url, isbn, description, type, file_url, file_format, total_copies, status) 
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 1) 
        RETURNING *`,
-      [title, author, cover_url, description, type, file_url, file_format, total_copies]
+      [title, author, cover_url, isbnVal, description, type, file_url, file_format, total_copies]
     );
     return result.rows[0];
   }
 
   static async findAll(filters = {}, limit = 50, offset = 0) {
     let query = `
-      SELECT resource_id, title, author, cover_url, description, type,
+      SELECT resource_id, title, author, cover_url, isbn, description, type,
              file_url, file_format, total_copies,
              (SELECT COUNT(*) FROM borrow_records WHERE resource_id = resources.resource_id AND status = 1) as borrowed_count,
              status, created_at

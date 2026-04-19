@@ -10,6 +10,8 @@ const borrowRoutes = require('./routes/borrowRoutes');
 const app = express();
 
 const publicDir = path.join(__dirname, '..', 'public');
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+const hasReactBuild = fs.existsSync(path.join(clientDist, 'index.html'));
 
 function serveIndexWithApiBase(req, res) {
   try {
@@ -51,9 +53,24 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date() });
 });
 
-// Must run before express.static so "/" injects <meta name="api-base"> for correct /api fetches (Live Server / other ports).
-app.get('/', serveIndexWithApiBase);
-app.get('/index.html', serveIndexWithApiBase);
+/** Original single-page UI (vanilla JS): always available at /classic */
+app.get('/classic', serveIndexWithApiBase);
+app.get('/classic/index.html', serveIndexWithApiBase);
+
+/**
+ * Root: serve React (Vite build) when `client/dist` exists; otherwise legacy index with api-base injection.
+ */
+if (hasReactBuild) {
+  const sendReactIndex = (req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'));
+  };
+  app.get('/', sendReactIndex);
+  app.get('/index.html', sendReactIndex);
+  app.use(express.static(clientDist));
+} else {
+  app.get('/', serveIndexWithApiBase);
+  app.get('/index.html', serveIndexWithApiBase);
+}
 
 app.use(express.static(publicDir));
 
